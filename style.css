@@ -356,6 +356,10 @@ li {
   font-size: 0.96rem;
 }
 
+li > ul {
+  margin-top: 6px;
+}
+
 section > ul {
   margin-top: 0;
 }

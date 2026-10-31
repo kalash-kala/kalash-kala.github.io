@@ -64,6 +64,7 @@
 
   <nav class="toc" aria-label="On this page">
     <a href="#about" class="nav-link">About</a>
+    <a href="#skills" class="nav-link">Skills</a>
     <a href="#experience" class="nav-link">Experience</a>
     <a href="#projects" class="nav-link">Projects</a>
     <a href="#education" class="nav-link">Education</a>
@@ -89,6 +90,15 @@
     </div>
   </section>
 
+  <section id="skills" data-section-name="Skills">
+    <h2>Technical Skills</h2>
+    <ul>
+      <li class="searchable"><strong>Languages:</strong> Python, C, C++, SQL</li>
+      <li class="searchable"><strong>Technologies / Frameworks:</strong> veRL, PyTorch, Hugging Face, LangGraph, Linux, GitHub, PowerBI</li>
+      <li class="searchable"><strong>Cloud Services:</strong> AWS (S3, Lambda, SageMaker, SQS, CloudWatch, RDS, AgentCore), Azure (OpenAI LLM, Document Intelligence)</li>
+    </ul>
+  </section>
+
   <section id="experience" data-section-name="Experience">
     <h2>Experience</h2>
 
@@ -98,11 +108,27 @@
         <span class="entry-date">Jan 2026 &ndash; Present</span>
       </div>
       <div class="entry-sub">Bengaluru, Karnataka</div>
-      <p class="entry-note">Research focus: AI Safety, Uncertainty Estimation, and Multimodal Post-Training Alignment.</p>
+      <p class="entry-note">Research focus: AI Safety, Reliability, Uncertainty Estimation, and Multimodal Post-Training Alignment.</p>
       <ul>
-        <li><strong>Multimodal Uncertainty Monotonicity Benchmark</strong> &mdash; developed a novel benchmark evaluating multimodal LLM uncertainty along continuous, progressive ambiguity trajectories across spatial, scale, and audio dimensions; engineered naturalistic and synthetic visual/audio QA trajectories, validated through a human study.</li>
-        <li><strong>Internal State Mis-prediction &amp; Risk Detection</strong> &mdash; pioneered an internal-state detection methodology to isolate high-risk, highly confident model mis-predictions across open-source LLMs; engineered features from hidden states, attention maps, and MLP layers to train custom classification heads, boosting AUROC from sub-50% to 77%.</li>
-        <li><strong>Multimodal Abstention &amp; Post-Training Alignment</strong> &mdash; architected a post-training pipeline using the verl framework to train a multimodal LLM (Qwen-2-VL-7B) to safely abstain under structured visual ambiguity; synthesized a custom abstention dataset using SAM to programmatically perturb visual inputs based on targeted textual queries.</li>
+        <li><strong>Internal State based Hallucination Risk Detection</strong> <em>(submitted to ICLR 2027 &mdash; under review)</em>
+          <ul>
+            <li>Identified and formalized an entropy-shortcut failure mode in LLM/VLM correctness probes across ~165K examples, 4 LLMs, 5 VLMs, and 8 datasets; low-entropy errors made up 38.3% of text-QA and 43.6% of image-QA errors on average.</li>
+            <li>Proposed a routed-learning framework using entropy-band-specific correctness probes and score normalization, improving worst-group AUROC from 62.2% to 73.6% on text QA and from 55.1% to 71.5% on image QA, outperforming entropy-matched and Group-DRO joint training.</li>
+            <li>Extended the analysis to safety-critical medical VLMs on Camelyon17 (tumour detection) and RSNA (chest X-ray classification); routed learning improved RSNA worst-group AUROC from 39.7% to 52.1% and achieved 86.2% AUROC on the challenging entropy-misaligned Camelyon17 comparison.</li>
+          </ul>
+        </li>
+        <li><strong>Multimodal Uncertainty Monotonicity Benchmark</strong>
+          <ul>
+            <li>Contributed to a novel benchmark framework evaluating multimodal LLM uncertainty along continuous, progressive ambiguity trajectories across spatial, scale, and audio dimensions.</li>
+            <li>Contributed to building naturalistic visual QA trajectories, validated through a human study.</li>
+          </ul>
+        </li>
+        <li><strong>Multimodal Abstention &amp; Post-Training Alignment</strong>
+          <ul>
+            <li>Architected a post-training pipeline using the verl framework to train a multimodal LLM (Qwen-2-VL-7B) to safely abstain under structured visual ambiguity.</li>
+            <li>Synthesized a custom abstention dataset by leveraging the Segment Anything Model (SAM) to programmatically perturb visual inputs based on targeted textual queries.</li>
+          </ul>
+        </li>
       </ul>
     </div>
 
@@ -117,7 +143,8 @@
         <li>Engineered a serverless translation pipeline using AWS Lambda and open-source models to replace AWS Translate, cutting costs from $60,000 to $3,200 per 100,000 websites.</li>
         <li>Scraped 1 million websites, identifying $1.2 million worth of sales opportunities at just $35,000 of infrastructure cost.</li>
         <li>Built and deployed a real-time Slack listener on AWS using GPT-4.1 that automates message filtering from Autodesk forums, increasing the product team's customer doubt resolution rate by 300%.</li>
-        <li>Fine-tuned and deployed a DistilBERT model on AWS for a real-time product recommendation engine, processing 200,000 recommendations in under 40 minutes.</li>
+        <li>Fine-tuned and deployed a DistilBERT model on AWS for a real-time Autodesk product recommendation engine, capable of generating 200,000 recommendations in under 40 minutes.</li>
+        <li>Developed an agentic conversational chatbot for the sales team to get relevant information about clients or raise a ticket for technical issues, increasing sales productivity and client outreach by 30%.</li>
       </ul>
     </div>
 
@@ -127,8 +154,31 @@
         <span class="entry-date">Jan 2024 &ndash; Jun 2024</span>
       </div>
       <ul>
-        <li>Developed an agentic conversational chatbot for the sales team to surface client information and raise support tickets, increasing sales productivity and client outreach by 30%.</li>
         <li>Created a Power BI dashboard to analyze Autodesk Premier account credit usage, including filtering, a paginated grid, pie charts, monthly/annual consumption bar charts, and page drill-through.</li>
+      </ul>
+    </div>
+
+    <div class="entry searchable">
+      <div class="entry-head">
+        <span class="entry-title">Research Intern, CiSTUP, Indian Institute of Science</span>
+        <span class="entry-date">Dec 2022 &ndash; Jul 2023</span>
+      </div>
+      <div class="entry-sub">Bengaluru, Karnataka</div>
+      <ul>
+        <li>Developed a bus fleet optimization model using Genetic Algorithms to allocate buses across N depots, maximizing profitability subject to trip demand, distance, depot capacity, and vehicle type constraints.</li>
+        <li>Built GTFS-based transit datasets for the London Underground and Bangalore transit systems, and developed an ML pipeline to predict user route choice from transfers, travel time, and cost.</li>
+      </ul>
+    </div>
+
+    <div class="entry searchable">
+      <div class="entry-head">
+        <span class="entry-title">Project Intern, Indian Space Research Organisation (ISRO)</span>
+        <span class="entry-date">Jul 2022 &ndash; May 2023</span>
+      </div>
+      <div class="entry-sub">Ahmedabad, Gujarat</div>
+      <ul>
+        <li>Optimized real-time satellite data processing by compressing wind data from 1.3M to 250K rows and bathymetry data from 46.1M to 200K points, preserving critical insights.</li>
+        <li>Reduced data transmission latency by 75% and memory usage by 90% through pipeline optimization, enabling efficient weather data delivery and maritime route prediction on handheld devices.</li>
       </ul>
     </div>
   </section>
@@ -145,19 +195,6 @@
       <ul>
         <li>Achieved 96% accuracy classifying bleeding and non-bleeding frames.</li>
         <li>Fine-tuned a pre-trained two-stage object detection model (Faster R-CNN) to detect bleeding regions in the positive frames.</li>
-      </ul>
-    </div>
-
-    <div class="entry searchable">
-      <div class="entry-head">
-        <span class="entry-title">Face Classification using Self-Supervised Learning</span>
-        <span class="entry-date">Sep 2023</span>
-      </div>
-      <div class="entry-sub">Python, PyTorch</div>
-      <ul>
-        <li>Outperformed transfer learning (EfficientNet) with much less labelled data.</li>
-        <li>Achieved similar accuracy to supervised learning in half the number of epochs.</li>
-        <li>Used clustering as a pretext task to learn patterns from unlabelled face images.</li>
       </ul>
     </div>
   </section>

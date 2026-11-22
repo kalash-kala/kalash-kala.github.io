@@ -64,11 +64,12 @@
 
   <nav class="toc" aria-label="On this page">
     <a href="#about" class="nav-link">About</a>
-    <a href="#skills" class="nav-link">Skills</a>
     <a href="#experience" class="nav-link">Experience</a>
+    <a href="#publications" class="nav-link">Publications</a>
     <a href="#projects" class="nav-link">Projects</a>
     <a href="#education" class="nav-link">Education</a>
     <a href="#achievements" class="nav-link">Achievements</a>
+    <a href="#skills" class="nav-link">Skills</a>
     <a href="#volunteering" class="nav-link">Volunteering</a>
   </nav>
 
@@ -90,15 +91,6 @@
     </div>
   </section>
 
-  <section id="skills" data-section-name="Skills">
-    <h2>Technical Skills</h2>
-    <ul>
-      <li class="searchable"><strong>Languages:</strong> Python, C, C++, SQL</li>
-      <li class="searchable"><strong>Technologies / Frameworks:</strong> veRL, PyTorch, Hugging Face, LangGraph, Linux, GitHub, PowerBI</li>
-      <li class="searchable"><strong>Cloud Services:</strong> AWS (S3, Lambda, SageMaker, SQS, CloudWatch, RDS, AgentCore), Azure (OpenAI LLM, Document Intelligence)</li>
-    </ul>
-  </section>
-
   <section id="experience" data-section-name="Experience">
     <h2>Experience</h2>
 
@@ -110,23 +102,24 @@
       <div class="entry-sub">Bengaluru, Karnataka</div>
       <p class="entry-note">Research focus: AI Safety, Reliability, Uncertainty Estimation, and Multimodal Post-Training Alignment.</p>
       <ul>
-        <li><strong>Internal State based Hallucination Risk Detection</strong> <em>(submitted to ICLR 2027 &mdash; under review)</em>
+        <li><strong>Entropy Shortcut in LLM Correctness Probes</strong> <em>(submitted to ICLR 2027 &mdash; under review)</em>
           <ul>
             <li>Identified and formalized an entropy-shortcut failure mode in LLM/VLM correctness probes across ~165K examples, 4 LLMs, 5 VLMs, and 8 datasets; low-entropy errors made up 38.3% of text-QA and 43.6% of image-QA errors on average.</li>
             <li>Proposed a routed-learning framework using entropy-band-specific correctness probes and score normalization, improving worst-group AUROC from 62.2% to 73.6% on text QA and from 55.1% to 71.5% on image QA, outperforming entropy-matched and Group-DRO joint training.</li>
             <li>Extended the analysis to safety-critical medical VLMs on Camelyon17 (tumour detection) and RSNA (chest X-ray classification); routed learning improved RSNA worst-group AUROC from 39.7% to 52.1% and achieved 86.2% AUROC on the challenging entropy-misaligned Camelyon17 comparison.</li>
           </ul>
         </li>
-        <li><strong>Multimodal Uncertainty Monotonicity Benchmark</strong>
+        <li><strong>Multimodal LLMs Under Continually Varying Ambiguity</strong> <em>(submitted to CVPR 2027 &mdash; under review)</em>
           <ul>
-            <li>Contributed to a novel benchmark framework evaluating multimodal LLM uncertainty along continuous, progressive ambiguity trajectories across spatial, scale, and audio dimensions.</li>
-            <li>Contributed to building naturalistic visual QA trajectories, validated through a human study.</li>
+            <li>Contributed to a benchmark tracking MLLM uncertainty along trajectories of gradually varying ambiguity within the same scene, across visual (spatial, scale, count) and audio (temporal, volume) QA, evaluating 5 VLMs and 4 audio LMs.</li>
+            <li>Built naturalistic visual QA trajectories &mdash; 112 video sequences (1,120 frames) from NExT-QA, annotated for maximum-ambiguity frames and ambiguity type, and validated by independent human raters.</li>
+            <li>Showed that uncertainty estimators fail to track ambiguity: abstention AUC drops below 60% in high-ambiguity regions, versus 73.1% on isolated-sample VQAv2.</li>
           </ul>
         </li>
-        <li><strong>Multimodal Abstention &amp; Post-Training Alignment</strong>
+        <li><strong>Multimodal Abstention &amp; Post-Training Alignment</strong> <em>(ongoing)</em>
           <ul>
-            <li>Architected a post-training pipeline using the verl framework to train a multimodal LLM (Qwen-2-VL-7B) to safely abstain under structured visual ambiguity.</li>
-            <li>Synthesized a custom abstention dataset by leveraging the Segment Anything Model (SAM) to programmatically perturb visual inputs based on targeted textual queries.</li>
+            <li>Building a post-training pipeline in the verl framework to teach a multimodal LLM (Qwen2-VL-7B) to abstain on visually ambiguous inputs.</li>
+            <li>Synthesized an abstention dataset with the Segment Anything Model (SAM), programmatically perturbing images based on targeted textual queries.</li>
           </ul>
         </li>
       </ul>
@@ -139,12 +132,10 @@
       </div>
       <div class="entry-sub">Bengaluru, Karnataka</div>
       <ul>
-        <li>Developed and deployed a large-scale web scraping and translation tool (WinSights), scraping and translating 50,000 websites/hour.</li>
-        <li>Engineered a serverless translation pipeline using AWS Lambda and open-source models to replace AWS Translate, cutting costs from $60,000 to $3,200 per 100,000 websites.</li>
-        <li>Scraped 1 million websites, identifying $1.2 million worth of sales opportunities at just $35,000 of infrastructure cost.</li>
-        <li>Built and deployed a real-time Slack listener on AWS using GPT-4.1 that automates message filtering from Autodesk forums, increasing the product team's customer doubt resolution rate by 300%.</li>
-        <li>Fine-tuned and deployed a DistilBERT model on AWS for a real-time Autodesk product recommendation engine, capable of generating 200,000 recommendations in under 40 minutes.</li>
-        <li>Developed an agentic conversational chatbot for the sales team to get relevant information about clients or raise a ticket for technical issues, increasing sales productivity and client outreach by 30%.</li>
+        <li>Developed and deployed WinSights, a large-scale web scraping and translation tool processing 50,000 websites/hour with a maximum capacity of 240,000 websites in one go; scraping 1 million websites surfaced $1.2 million in sales opportunities at $35,000 of infrastructure cost.</li>
+        <li>Engineered a serverless translation pipeline on AWS Lambda with open-source models to replace AWS Translate, cutting costs from $60,000 to $3,200 per 100,000 websites.</li>
+        <li>Deployed a real-time Slack listener on AWS using GPT-4.1 to filter messages from Autodesk forums, increasing the product team's customer-query resolution rate by 3&times;.</li>
+        <li>Developed an agentic conversational chatbot for the sales team to retrieve client information and raise technical tickets, increasing sales productivity and client outreach by 30%.</li>
       </ul>
     </div>
 
@@ -154,7 +145,7 @@
         <span class="entry-date">Jan 2024 &ndash; Jun 2024</span>
       </div>
       <ul>
-        <li>Created a Power BI dashboard to analyze Autodesk Premier account credit usage, including filtering, a paginated grid, pie charts, monthly/annual consumption bar charts, and page drill-through.</li>
+        <li>Built a Power BI dashboard tracking Autodesk Premier account credit usage, with filtering, drill-through, and monthly and annual consumption views.</li>
       </ul>
     </div>
 
@@ -183,18 +174,25 @@
     </div>
   </section>
 
+  <section id="publications" data-section-name="Publications">
+    <h2>Publications</h2>
+    <ul>
+      <li class="searchable">D. Bhattacharya, <strong>K. Kala</strong>, M. Phadke, S. Ganapathy. &ldquo;Entropy Shortcut in LLM Correctness Probes.&rdquo; Under review, ICLR 2027.</li>
+      <li class="searchable">D. Bhattacharya, M. Phadke, <strong>K. Kala</strong>, S. Maitri, M. S. Ansari, S. Ganapathy. &ldquo;Evaluating Multimodal LLMs Under Continually Varying Ambiguity.&rdquo; Under review, CVPR 2027.</li>
+    </ul>
+  </section>
+
   <section id="projects" data-section-name="Projects">
     <h2>Projects</h2>
 
     <div class="entry searchable">
       <div class="entry-head">
-        <span class="entry-title">Auto Detection &amp; Classification of Bleeding Areas in WCE Frames</span>
-        <span class="entry-date">Sep 2023</span>
+        <span class="entry-title">One Pass, Many Languages: Predicting Cross-Lingual Answer Change</span>
+        <span class="entry-date">Nov 2026</span>
       </div>
-      <div class="entry-sub">Python, PyTorch</div>
       <ul>
-        <li>Achieved 96% accuracy classifying bleeding and non-bleeding frames.</li>
-        <li>Fine-tuned a pre-trained two-stage object detection model (Faster R-CNN) to detect bleeding regions in the positive frames.</li>
+        <li>Built solo during the Apart Research AI x Epistemics sprint: trained linear probes on a single hidden state to predict whether an LLM would change its answer when asked in another language, needing no translation or extra generations at inference.</li>
+        <li>Reached 0.75&ndash;0.77 AUROC on MKQA (5 languages) across Llama-3.1-8B, Qwen2.5-7B and Gemma-3-12B, beating entropy and log-probability baselines by 0.10&ndash;0.13 AUROC; transferred to disputed-territory questions (BorderLines) at up to 0.80 AUROC.</li>
       </ul>
     </div>
   </section>
@@ -206,19 +204,25 @@
         <span class="entry-title">Indian Institute of Information Technology, Vadodara</span>
         <span class="entry-date">Dec 2020 &ndash; May 2024</span>
       </div>
-      <div class="entry-sub">B.Tech in Computer Science, CPI: 8.7/10 &middot; Gandhinagar, Gujarat</div>
+      <div class="entry-sub">B.Tech in Computer Science, CPI: 8.66/10 &middot; Gandhinagar, Gujarat</div>
     </div>
   </section>
 
   <section id="achievements" data-section-name="Achievements">
     <h2>Achievements</h2>
     <ul>
-      <li class="searchable">Selected from a highly competitive pool (5% acceptance rate) to present WinSights at Autodesk's premier internal technical conference (TechX 2025) in Las Vegas.</li>
+      <li class="searchable">Selected from a highly competitive pool (10% acceptance rate) to present WinSights at Autodesk's premier internal technical conference (TechX 2025) in Las Vegas.</li>
       <li class="searchable">Selected for Amazon ML Summer School &mdash; top 3,000 selects from India.</li>
       <li class="searchable">Finalist, Azadi Ka Amrit Mahotsav Hackathon, conducted by the State Government of Gujarat.</li>
-      <li class="searchable">First Prize, Develop Under 50 Hackathon, organised by IIIT Vadodara Technical Committee.</li>
-      <li class="searchable">First Prize, HackIIITV Hackathon, organised by the Coding Club of IIIT Vadodara.</li>
-      <li class="searchable">Rank 960 / 20,000 in LeetCode Weekly Challenge 341 &mdash; <a href="https://leetcode.com/kalashkala/" target="_blank" rel="noopener">LeetCode profile</a>.</li>
+    </ul>
+  </section>
+
+  <section id="skills" data-section-name="Skills">
+    <h2>Technical Skills</h2>
+    <ul>
+      <li class="searchable"><strong>Languages:</strong> Python, C, C++, SQL</li>
+      <li class="searchable"><strong>Technologies / Frameworks:</strong> veRL, PyTorch, Hugging Face, LangGraph, Linux, GitHub, Power BI</li>
+      <li class="searchable"><strong>Cloud Services:</strong> AWS (Lambda, SageMaker, S3), Azure OpenAI</li>
     </ul>
   </section>
 
@@ -230,9 +234,7 @@
         <span class="entry-date">Dec 2022 &ndash; Dec 2023</span>
       </div>
       <ul>
-        <li>Contributed to the Container-based Action Routing Tool (CART), an open-source tool used by Sanergy to route sanitation workers in Kenya and optimise garbage collection.</li>
-        <li>Developed a Python script to convert GeoJSON to GPX format for route display in Sanergy's app, using Pandas and other open-source libraries.</li>
-        <li>Resolved a Dockerfile.dev build error caused by a Debian archive location change.</li>
+        <li>Contributed to CART, an open-source, container-based routing tool used by Sanergy to optimise garbage-collection routes for sanitation workers in Kenya, including a Python (Pandas) converter from GeoJSON to GPX to display routes in the app.</li>
       </ul>
     </div>
   </section>

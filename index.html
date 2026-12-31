@@ -102,23 +102,26 @@
       <div class="entry-sub">Bengaluru, Karnataka</div>
       <p class="entry-note">Research focus: AI Safety, Reliability, Uncertainty Estimation, and Multimodal Post-Training Alignment.</p>
       <ul>
-        <li><strong>Entropy Shortcut in LLM Correctness Probes</strong> <em>(submitted to ICLR 2027 &mdash; under review)</em>
+        <li><strong>Entropy Shortcut in LLM Correctness Probes</strong> <em>(in revision; to be submitted to the ACL Rolling Review)</em>
           <ul>
-            <li>Identified and formalized an entropy-shortcut failure mode in LLM/VLM correctness probes across ~165K examples, 4 LLMs, 5 VLMs, and 8 datasets; low-entropy errors made up 38.3% of text-QA and 43.6% of image-QA errors on average.</li>
-            <li>Proposed a routed-learning framework using entropy-band-specific correctness probes and score normalization, improving worst-group AUROC from 62.2% to 73.6% on text QA and from 55.1% to 71.5% on image QA, outperforming entropy-matched and Group-DRO joint training.</li>
-            <li>Extended the analysis to safety-critical medical VLMs on Camelyon17 (tumour detection) and RSNA (chest X-ray classification); routed learning improved RSNA worst-group AUROC from 39.7% to 52.1% and achieved 86.2% AUROC on the challenging entropy-misaligned Camelyon17 comparison.</li>
+            <li>Identified and formalized an entropy-shortcut failure mode in correctness probes read from residual-stream activations across ~165K examples, 4 LLMs, 5 VLMs and 8 datasets: probes recover sampling entropy rather than correctness, holding 0.86 pooled AUROC but 0.56 on the entropy-misaligned cell. Replicated the shortcut in probes read from attention activations.</li>
+            <li>Developed a partial correction that removes a measured fraction &lambda;* of the entropy offset from a probe's score, estimated on training rows alone. &lambda;* lies in 0.4&ndash;0.7 throughout and never reaches 1, showing most but not all of the offset is shortcut: worst-cell AUROC 0.56 &rarr; 0.78, with a significant gain in all 36 settings.</li>
+            <li>Designed the study as a post-training progression &mdash; 36 units spanning 3 models &times; 2 datasets &times; 6 conditions (base, SFT, DPO from base and from SFT, entropy-capped DPO, vendor Instruct), probed at intermediate DPO checkpoints &mdash; showing confident errors are produced by alignment rather than pretraining.</li>
+            <li>Traced the shortcut in representation geometry: as entropy is matched out of the training set, probe weights rotate away from those of an entropy classifier in every setting tested.</li>
+            <li>Showed the effect and the correction generalize beyond text QA: +0.26 worst-cell AUROC on a vision-language unit (Gemma 3 12B, VQAv2) and 0.41 &rarr; 0.61 on medical imaging (Camelyon17, RSNA) under a different confidence-band definition, with stable coefficients across 45 directed cross-domain transfers.</li>
+            <li>Built and ported the experimental pipeline across Slurm and Kubernetes GPU clusters (H200), including the multimodal activation extractor (19,500 rows at ~570 rows/min), behind verification gates that recompute every correction coefficient from per-row scores.</li>
           </ul>
         </li>
         <li><strong>Multimodal LLMs Under Continually Varying Ambiguity</strong> <em>(submitted to CVPR 2027 &mdash; under review)</em>
           <ul>
-            <li>Contributed to a benchmark tracking MLLM uncertainty along trajectories of gradually varying ambiguity within the same scene, across visual (spatial, scale, count) and audio (temporal, volume) QA, evaluating 5 VLMs and 4 audio LMs.</li>
-            <li>Built naturalistic visual QA trajectories &mdash; 112 video sequences (1,120 frames) from NExT-QA, annotated for maximum-ambiguity frames and ambiguity type, and validated by independent human raters.</li>
+            <li>Contributed to a benchmark tracking MLLM uncertainty along trajectories of gradually varying ambiguity within the same scene, across natural and synthetic visual QA and audio QA, evaluating 6 VLMs and 4 audio LMs.</li>
+            <li>Built about a third of the naturalistic visual QA trajectories &mdash; ~150 sequences (~1,500 frames) from NExT-QA, Perception Test and STAR videos, annotated for maximum-ambiguity frames and ambiguity type, and validated by independent human raters.</li>
             <li>Showed that uncertainty estimators fail to track ambiguity: abstention AUC drops below 60% in high-ambiguity regions, versus 73.1% on isolated-sample VQAv2.</li>
           </ul>
         </li>
         <li><strong>Multimodal Abstention &amp; Post-Training Alignment</strong> <em>(ongoing)</em>
           <ul>
-            <li>Building a post-training pipeline in the verl framework to teach a multimodal LLM (Qwen2-VL-7B) to abstain on visually ambiguous inputs.</li>
+            <li>Building a post-training pipeline in the veRL framework to teach a multimodal LLM (Qwen2-VL-7B) to abstain on visually ambiguous inputs.</li>
             <li>Synthesized an abstention dataset with the Segment Anything Model (SAM), programmatically perturbing images based on targeted textual queries.</li>
           </ul>
         </li>
@@ -177,7 +180,7 @@
   <section id="publications" data-section-name="Publications">
     <h2>Publications</h2>
     <ul>
-      <li class="searchable">D. Bhattacharya, <strong>K. Kala</strong>, M. Phadke, S. Ganapathy. &ldquo;Entropy Shortcut in LLM Correctness Probes.&rdquo; Under review, ICLR 2027.</li>
+      <li class="searchable">D. Bhattacharya, <strong>K. Kala</strong>, M. Phadke, S. Ganapathy. &ldquo;Entropy Shortcut in LLM Correctness Probes.&rdquo; In revision; to be submitted to ARR 2027. Sole author of the codebase, which reproduces the paper end to end.</li>
       <li class="searchable">D. Bhattacharya, M. Phadke, <strong>K. Kala</strong>, S. Maitri, M. S. Ansari, S. Ganapathy. &ldquo;Evaluating Multimodal LLMs Under Continually Varying Ambiguity.&rdquo; Under review, CVPR 2027.</li>
     </ul>
   </section>
@@ -191,8 +194,8 @@
         <span class="entry-date">Nov 2026</span>
       </div>
       <ul>
-        <li>Built solo during the Apart Research AI x Epistemics sprint: trained linear probes on a single hidden state to predict whether an LLM would change its answer when asked in another language, needing no translation or extra generations at inference.</li>
-        <li>Reached 0.75&ndash;0.77 AUROC on MKQA (5 languages) across Llama-3.1-8B, Qwen2.5-7B and Gemma-3-12B, beating entropy and log-probability baselines by 0.10&ndash;0.13 AUROC; transferred to disputed-territory questions (BorderLines) at up to 0.80 AUROC.</li>
+        <li>Built solo during the Apart Research AI x Epistemics sprint: trained linear probes on a single hidden state from one forward pass to predict whether an LLM would change its answer when asked in another language, needing no translation or extra generations at inference.</li>
+        <li>Reached 0.71&ndash;0.77 AUROC on MKQA (5 languages) across Llama-3.1-8B, Qwen2.5-7B and Gemma-3-12B, beating entropy and log-probability baselines by 0.10&ndash;0.13 AUROC; transferred to disputed-territory questions (BorderLines) at up to 0.80 AUROC.</li>
       </ul>
     </div>
   </section>
@@ -221,7 +224,8 @@
     <h2>Technical Skills</h2>
     <ul>
       <li class="searchable"><strong>Languages:</strong> Python, C, C++, SQL</li>
-      <li class="searchable"><strong>Technologies / Frameworks:</strong> veRL, PyTorch, Hugging Face, LangGraph, Linux, GitHub, Power BI</li>
+      <li class="searchable"><strong>Methods:</strong> Linear probing of residual-stream and attention activations; activation extraction; representation-geometry analysis; worst-group and distribution-shift evaluation; selective prediction and abstention; post-training (SFT, DPO, RL)</li>
+      <li class="searchable"><strong>Technologies / Frameworks:</strong> PyTorch, veRL, Hugging Face, LangGraph, Slurm, Kubernetes, multi-GPU (H200) training and inference, Linux, Git, Power BI</li>
       <li class="searchable"><strong>Cloud Services:</strong> AWS (Lambda, SageMaker, S3), Azure OpenAI</li>
     </ul>
   </section>
